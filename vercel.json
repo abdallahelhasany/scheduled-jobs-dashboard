@@ -28,6 +28,6 @@
     "DB_DATABASE": "/tmp/database.sqlite",
     "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
     "SESSION_SECURE_COOKIE": "true",
-    "APP_URL": "https://scheduled-jobs-dashboard.vercel.app"
+    "APP_URL": "https://scheduled-jobs-dashboard-psi.vercel.app"
   }
 }
