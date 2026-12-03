@@ -30,3 +30,5 @@ Thumbs.db
 /storage/app/scheduler
 /storage/app/exports
 /storage/framework/testing
+.vercel
+.env*
