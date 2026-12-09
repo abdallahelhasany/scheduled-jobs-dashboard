@@ -22,7 +22,7 @@ The seeded data gives the dashboard a failing task (`Sync partner feed`, streak 
 | Piece | Where |
 |---|---|
 | Reads the live schedule, derives a stable key per task | `App\Services\ScheduleInspector` |
-| Plain-words cron | `App\Support\CronDescriber` (unknown shapes are shown raw, never guessed) |
+| Plain-words cron | `App\Support\CronDescriber` (numeric or named months, named weekdays, weekday and day ranges; unknown shapes are shown raw, never guessed) |
 | Records scheduler runs (exit code, output, duration) | `App\Listeners\RecordScheduledTaskRuns` on `ScheduledTaskStarting/Finished/Failed` |
 | Run now and re-run, executed by a queued job | `App\Actions\QueueTaskRun`, `App\Jobs\RunScheduledTaskJob`, `App\Actions\ExecuteTaskRun` |
 | Single writer of run rows and task summary | `App\Services\RunRecorder`, `App\Services\TaskStateRefresher` |
@@ -55,4 +55,4 @@ Register tasks in `App\Console\TaskSchedule`. It is attached to the scheduler fr
 php artisan test
 ```
 
-65 tests cover run recording (exit code, output, duration, callbacks, exceptions), streak reset, queued-not-inline, duplicate job delivery, re-run, permissions, missed-run detection, notifications, retention and the pages.
+82 tests cover run recording (exit code, output, duration, callbacks, exceptions), streak reset, queued-not-inline, duplicate job delivery, re-run, permissions, missed-run detection, notifications, retention, plain-words cron and the pages.
